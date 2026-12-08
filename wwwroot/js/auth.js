@@ -1,0 +1,2 @@
+$('toggle').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('toggle').textContent=p.type==='password'?'Tampilkan kata sandi':'Sembunyikan kata sandi';};
+$('authForm').onsubmit=e=>{e.preventDefault();e.target.reset();$('message').textContent='Validasi demo berhasil. Belum terhubung autentikasi C#.';};
