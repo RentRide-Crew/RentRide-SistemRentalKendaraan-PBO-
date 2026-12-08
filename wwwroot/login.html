@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk | RentRide</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel=stylesheet href=css/auth.css>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+</script>
+</head>
+<body>
+<main class="auth">
+<section class="visual">
+<a class="logo" href="index.html">
+<i data-lucide="car-front">
+</i>Rent<span>Ride.</span>
+</a>
+<div class="visual-copy">
+<div class="tag">
+<i data-lucide="navigation">
+</i> SMART VEHICLE RENTAL</div>
+<h2>Perjalanan baru,<br>dimulai di sini.</h2>
+<p>Nikmati perjalanan yang nyaman dan fleksibel bersama RentRide.</p>
+</div>
+<small>© 2026 RentRide Crew</small>
+</section>
+<section class="form-area">
+<a href="index.html">← Kembali ke beranda</a>
+<div class="auth-icon">
+<i data-lucide="user-round">
+</i>
+</div>
+<div class="tag">WELCOME BACK</div>
+<h2>Selamat datang kembali.</h2>
+<form id="authForm">
+<label for="email">Alamat email</label>
+<input id="email" type="email" required>
+<label for="password">Kata sandi</label>
+<input id="password" type="password" minlength="8" required>
+<button type="button" class="outline" id="toggle">Tampilkan kata sandi</button>
+<button class="full">Masuk</button>
+</form>
+<p>
+<a class="blue" href="register.html">Belum punya akun? Daftar</a>
+</p>
+<p class="note">Mode demo. Gunakan data contoh, bukan kata sandi asli.</p>
+<p id="message" role="status">
+</p>
+</section>
+</main>
+<footer>© 2026 RentRide Crew · Drive Your Freedom</footer>
+<script src="js/main.js">
+</script>
+<script src="js/auth.js">
+</script>
+</body>
+</html>

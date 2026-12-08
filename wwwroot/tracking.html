@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS | RentRide</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel=stylesheet href=css/tracking.css>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+</script>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">
+<i data-lucide="car-front">
+</i>Rent<span>Ride.</span>
+</a>
+<nav>
+<a href="index.html">Beranda</a>
+<a href="index.html#kendaraan">Kendaraan</a>
+<a href="tracking.html">Live Tracking</a>
+<a href="index.html#about">Tentang Kami</a>
+</nav>
+<div class="nav-actions">
+<a class="btn outline" href="login.html">
+<i data-lucide="user-round">
+</i> Masuk</a>
+<a class="btn" href="register.html">Daftar <i data-lucide="arrow-up-right">
+</i>
+</a>
+</div>
+</header>
+<main class="tracking">
+<section class="wrap">
+<div class="tag">SMART TECHNOLOGY</div>
+<h2>Live Vehicle Tracking.</h2>
+<p>Dashboard simulasi armada Bandung.</p>
+<div class="stats">
+<div class="card">
+<i data-lucide="car-front">
+</i>Armada<strong>3</strong>
+</div>
+<div class="card">
+<i data-lucide="navigation">
+</i>Bergerak<strong id="moving">0</strong>
+</div>
+<div class="card">
+<i data-lucide="circle-parking">
+</i>Berhenti<strong id="stopped">3</strong>
+</div>
+<div class="card">
+<i data-lucide="satellite">
+</i>Status<strong id="status">Siap</strong>
+</div>
+</div>
+<div class="map-grid">
+<aside class="card">
+<h3>Daftar Armada</h3>
+<div id="fleet">
+</div>
+</aside>
+<article class="card">
+<div class="row">
+<h3>Peta Pelacakan</h3>
+<button id="simulate">Mulai Simulasi</button>
+</div>
+<div id="map">
+</div>
+<p id="location">
+</p>
+</article>
+</div>
+<p class="note">Koordinat dan kecepatan merupakan simulasi, bukan lokasi kendaraan asli.</p>
+</section>
+</main>
+<footer>© 2026 RentRide Crew · Drive Your Freedom</footer>
+<script src="js/main.js">
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+<script src="js/tracking.js">
+</script>
+</body>
+</html>
