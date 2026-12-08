@@ -1,8 +1,8 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RentRide.Models;
 using RentRide.Services;
+using MySqlConnector;
 
 class Program
 {
@@ -19,7 +19,7 @@ class Program
             "D1234AB",
             350000,
             7
-        );
+        ) { Tahun = 2022 };
 
         // MEMBUAT OBJECT MOTOR
         Motor motor = new Motor(
@@ -28,13 +28,25 @@ class Program
             "D5678CD",
             100000,
             "Matic"
-        );
+        ) { Tahun = 2023 };
+
+        // DATABASE: simpan lalu ambil kembali
+        KendaraanDatabase database = new KendaraanDatabase();
 
         // COLLECTION: LIST
-        List<Kendaraan> daftar = new List<Kendaraan>();
+        List<Kendaraan> daftar;
 
-        daftar.Add(mobil);
-        daftar.Add(motor);
+        try
+        {
+            database.Simpan(mobil);
+            database.Simpan(motor);
+            daftar = database.AmbilSemua();
+        }
+        catch (MySqlException e)
+        {
+            Console.WriteLine("Gagal terhubung ke database: " + e.Message);
+            return;
+        }
 
         Console.WriteLine("\nDAFTAR KENDARAAN");
 
