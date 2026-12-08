@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail | RentRide</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel=stylesheet href=css/detail.css>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+</script>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">
+<i data-lucide="car-front">
+</i>Rent<span>Ride.</span>
+</a>
+<nav>
+<a href="index.html">Beranda</a>
+<a href="index.html#kendaraan">Kendaraan</a>
+<a href="tracking.html">Live Tracking</a>
+<a href="index.html#about">Tentang Kami</a>
+</nav>
+<div class="nav-actions">
+<a class="btn outline" href="login.html">
+<i data-lucide="user-round">
+</i> Masuk</a>
+<a class="btn" href="register.html">Daftar <i data-lucide="arrow-up-right">
+</i>
+</a>
+</div>
+</header>
+<main class="wrap">
+<a href="index.html#kendaraan">← Kembali ke katalog</a>
+<div class="detail">
+<article class="card" id="info">
+</article>
+<form class="card" id="rent">
+<div class="tag">RENCANAKAN PERJALANAN</div>
+<h2>Reservasi kendaraan</h2>
+<label for="start">Tanggal mulai</label>
+<input id="start" type="date" required>
+<label for="days">Durasi (hari)</label>
+<input id="days" type="number" min="1" max="30" value="1" required>
+<p class="note">Pengembalian: <strong id="end">
+</strong>
+</p>
+<div class="cost-line">Biaya GPS <strong>Termasuk</strong>
+</div>
+<p>Total estimasi</p>
+<div class="price" id="total">
+</div>
+<button class="full">Lanjut Pemesanan →</button>
+<p class="note">Harga dan ketersediaan contoh.</p>
+</form>
+</div>
+</main>
+<footer>© 2026 RentRide Crew · Drive Your Freedom</footer>
+<script src="js/main.js">
+</script>
+<script src="js/vehicles.js">
+</script>
+<script src="js/detail.js">
+</script>
+</body>
+</html>
