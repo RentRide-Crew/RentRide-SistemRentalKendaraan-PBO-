@@ -4,81 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPS | RentRide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel=stylesheet href=css/tracking.css>
+<link rel="stylesheet" href="css/tracking.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
 </script>
 </head>
-<body>
-<header>
-<a class="logo" href="index.html">
-<i data-lucide="car-front">
-</i>Rent<span>Ride.</span>
+<body class="tk-body">
+<header class="rr-header">
+<a href="index.html" class="rr-logo">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="7" rx="2"/><circle cx="7.5" cy="14.5" r=".6" fill="#2563eb"/><circle cx="16.5" cy="14.5" r=".6" fill="#2563eb"/><path d="M6 18v2M18 18v2"/></svg>
+<span>Rent<em>Ride</em>.</span>
 </a>
-<nav>
+<nav class="rr-nav">
 <a href="index.html">Beranda</a>
-<a href="index.html#kendaraan">Kendaraan</a>
-<a href="tracking.html">Live Tracking</a>
-<a href="index.html#about">Tentang Kami</a>
+<a href="kendaraan.html">Kendaraan</a>
+<a class="aktif" href="tracking.html">Live Tracking</a>
+<a href="riwayat.html">Riwayat</a>
+<a href="tentang.html">Tentang Kami</a>
 </nav>
-<div class="nav-actions">
-<a class="btn outline" href="login.html">
-<i data-lucide="user-round">
-</i> Masuk</a>
-<a class="btn" href="register.html">Daftar <i data-lucide="arrow-up-right">
-</i>
-</a>
+<div class="rr-auth">
+<a href="login.html" class="rr-btn-masuk">Masuk</a>
+<a href="register.html" class="rr-btn-daftar">Daftar <span aria-hidden="true">↗</span></a>
 </div>
 </header>
-<main class="tracking">
-<section class="wrap">
-<div class="tag">SMART TECHNOLOGY</div>
-<h2>Live Vehicle Tracking.</h2>
-<p>Dashboard simulasi armada Bandung.</p>
-<div class="stats">
-<div class="card">
-<i data-lucide="car-front">
-</i>Armada<strong>3</strong>
+<main class="tk-main">
+<section class="tk-container">
+<p class="tk-eyebrow">SMART TECHNOLOGY</p>
+<h1 class="tk-judul">Live Vehicle <span>Tracking.</span></h1>
+<p class="tk-sub">Dashboard simulasi armada Bandung.</p>
+<div class="tk-stats">
+<div class="tk-stat"><span class="tk-stat-ikon"><i data-lucide="car-front"></i></span><p class="tk-stat-label">Armada</p><p class="tk-stat-nilai" id="stat-armada">3</p></div>
+<div class="tk-stat"><span class="tk-stat-ikon"><i data-lucide="navigation"></i></span><p class="tk-stat-label">Bergerak</p><p class="tk-stat-nilai" id="stat-gerak">0</p></div>
+<div class="tk-stat"><span class="tk-stat-ikon"><i data-lucide="circle-parking"></i></span><p class="tk-stat-label">Berhenti</p><p class="tk-stat-nilai" id="stat-henti">3</p></div>
+<div class="tk-stat"><span class="tk-stat-ikon"><i data-lucide="satellite"></i></span><p class="tk-stat-label">Status</p><p class="tk-stat-nilai"><span class="tk-dot" id="stat-dot"></span><span id="stat-status">Siap</span></p></div>
 </div>
-<div class="card">
-<i data-lucide="navigation">
-</i>Bergerak<strong id="moving">0</strong>
-</div>
-<div class="card">
-<i data-lucide="circle-parking">
-</i>Berhenti<strong id="stopped">3</strong>
-</div>
-<div class="card">
-<i data-lucide="satellite">
-</i>Status<strong id="status">Siap</strong>
-</div>
-</div>
-<div class="map-grid">
-<aside class="card">
-<h3>Daftar Armada</h3>
-<div id="fleet">
-</div>
+<div class="tk-layout">
+<aside class="tk-kolom-kiri">
+<section class="tk-panel"><h3 class="tk-panel-judul"><i data-lucide="list"></i> Daftar Armada</h3><div class="tk-daftar" id="daftar-armada"></div></section>
+<section class="tk-panel"><h3 class="tk-panel-judul">Detail Kendaraan</h3><div id="detail-kendaraan"></div></section>
 </aside>
-<article class="card">
-<div class="row">
-<h3>Peta Pelacakan</h3>
-<button id="simulate">Mulai Simulasi</button>
+<section class="tk-panel">
+<div class="tk-peta-header"><h3 class="tk-panel-judul"><i data-lucide="map"></i> Peta Pelacakan</h3><button class="tk-btn-simulasi" id="btn-simulasi">Mulai Simulasi</button></div>
+<div class="tk-peta" id="peta"></div>
+<p class="tk-legenda">Koordinat dan kecepatan merupakan simulasi, bukan lokasi kendaraan asli.</p>
+</section>
 </div>
-<div id="map">
-</div>
-<p id="location">
-</p>
-</article>
-</div>
-<p class="note">Koordinat dan kecepatan merupakan simulasi, bukan lokasi kendaraan asli.</p>
 </section>
 </main>
-<footer>© 2026 RentRide Crew · Drive Your Freedom</footer>
+<footer class="tk-footer">© 2026 RentRide Crew · Drive Your Freedom</footer>
 <script src="js/main.js">
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 </script>
+<script>window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); });</script>
 <script src="js/tracking.js">
 </script>
 </body>

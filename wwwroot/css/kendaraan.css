@@ -1,0 +1,33 @@
+.halaman { padding-top: 56px; padding-bottom: 80px; }
+.judul { margin: 0 0 20px; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+
+.filter { display: flex; gap: 10px; margin-bottom: 32px; }
+.filter-btn {
+  padding: 12px 26px; background: #fff; color: #111827;
+  border: 1px solid #d1d5db; border-radius: 999px;
+  font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.filter-btn:hover { background: #eef4ff; }
+.filter-btn.aktif { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+.kosong { grid-column: 1 / -1; padding: 40px; text-align: center; color: #64748b; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.search-wrap { max-width: 560px; margin: 0 0 24px; }
+.search-wrap input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font: inherit;
+}
+.rr-kosong { grid-column: 1 / -1; padding: 36px; text-align: center; color: #64748b; }

@@ -1,1 +1,175 @@
-.booking{max-width:650px}.summary-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding:12px 0}.booking{max-width:700px}.booking .card{padding:32px;margin-top:24px}.summary-line{padding:18px 0;color:#64748b}.summary-line:last-child{font-size:22px;color:#2563eb;font-weight:800}.booking .blue{display:block;text-align:center;margin-top:18px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  background: #f8fafc;
+  color: #111827;
+}
+
+.page {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 150px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 40px;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.select {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.sub-wrap { margin-top: 20px; }
+.sub-wrap[hidden] { display: none; }
+.sub-label { margin-bottom: 12px; }
+.demo-notice {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #facc15;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #854d0e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.demo-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 800;
+}
+.checkout-message {
+  min-height: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.checkout-message:not(:empty) { margin: 14px 0; }
+.checkout-message.error {
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.checkout-message.success {
+  padding: 14px 18px;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.payment-detail {
+  background: #eef4ff;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0 24px;
+  min-height: 30px;
+  text-align: center;
+}
+
+.payment-detail img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.payment-detail .total {
+  font-weight: 700;
+  font-size: 18px;
+  margin: 8px 0 4px;
+}
+
+.payment-detail .hint {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.payment-detail .akun {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 8px 0;
+}
+.payment-detail .akun .nama-bank {
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.payment-detail .akun .nomor {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+}
+.payment-detail .akun .atas-nama {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 4px 0 0;
+}
+
+.btn-salin {
+  margin-top: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn-salin:hover { background: #eef4ff; }
+
+.btn-primary {
+  width: 100%;
+  padding: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: #2563eb;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled { opacity: .65; cursor: wait; }
+
+.link-back {
+  display: block;
+  text-align: center;
+  margin-top: 24px;
+  color: #2563eb;
+  text-decoration: none;
+}
+.link-back:hover { text-decoration: underline; }

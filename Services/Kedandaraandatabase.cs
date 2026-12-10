@@ -6,8 +6,8 @@ namespace RentRide.Services;
 public class KendaraanDatabase
 {
     // Setting bawaan XAMPP: user root, password kosong
-    private const string KoneksiString =
-        "Server=127.0.0.1;Port=3306;Database=rentride_db;User ID=rentride;Password=rentride123;";
+    public const string KoneksiString =
+        "Server=127.0.0.1;Port=3306;Database=rentride_db;User ID= root; Password= ;";
 
     public void Simpan(Kendaraan kendaraan)
     {

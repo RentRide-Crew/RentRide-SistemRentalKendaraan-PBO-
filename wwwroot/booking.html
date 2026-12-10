@@ -1,53 +1,52 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pemesanan | RentRide</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel=stylesheet href=css/booking.css>
-<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking - RentRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/booking.css">
 </head>
 <body>
-<header>
-<a class="logo" href="index.html">
-<i data-lucide="car-front">
-</i>Rent<span>Ride.</span>
-</a>
-<nav>
-<a href="index.html">Beranda</a>
-<a href="index.html#kendaraan">Kendaraan</a>
-<a href="tracking.html">Live Tracking</a>
-<a href="index.html#about">Tentang Kami</a>
-</nav>
-<div class="nav-actions">
-<a class="btn outline" href="login.html">
-<i data-lucide="user-round">
-</i> Masuk</a>
-<a class="btn" href="register.html">Daftar <i data-lucide="arrow-up-right">
-</i>
-</a>
-</div>
-</header>
-<main class="wrap booking">
-<div class="tag">LANGKAH 02 / 02</div>
-<h2>Ringkasan pemesanan</h2>
-<p class="muted">Periksa kembali detail perjalanan sebelum menyimpan draft.</p>
-<div class="card">
-<div id="summary">
-</div>
-<p class="note">Draft sementara, bukan transaksi atau pembayaran asli.</p>
-<button id="save" class="full">Simpan Draft</button>
-<p id="message" role="status">
-</p>
-<a class="blue" href="index.html#kendaraan">Kembali ke katalog</a>
-</div>
-</main>
-<footer>© 2026 RentRide Crew · Drive Your Freedom</footer>
-<script src="js/main.js">
-</script>
-<script src="js/booking.js">
-</script>
+  <header class="rr-header">
+    <a href="/index.html" class="rr-logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="7" rx="2"/><circle cx="7.5" cy="14.5" r=".6" fill="#2563eb"/><circle cx="16.5" cy="14.5" r=".6" fill="#2563eb"/><path d="M6 18v2M18 18v2"/></svg><span>Rent<em>Ride</em>.</span></a>
+    <nav class="rr-nav">
+      <a href="/index.html">Beranda</a><a href="/kendaraan.html">Kendaraan</a><a href="/tracking.html">Live Tracking</a><a href="/riwayat.html">Riwayat</a><a href="/tentang.html">Tentang Kami</a>
+    </nav>
+    <div class="rr-auth"><a href="/login.html" class="rr-btn-masuk">Masuk</a><a href="/register.html" class="rr-btn-daftar">Daftar <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <div class="page">
+    <div class="card">
+
+      <label for="metode" class="label">Metode pembayaran</label>
+      <select id="metode" class="select">
+        <option value="qris">QR demo (bukan pembayaran)</option>
+        <option value="transfer">Transfer Bank (demo)</option>
+        <option value="ewallet">E-Wallet (demo)</option>
+      </select>
+      <p class="demo-notice">Mode demo: QR dan metode lain tidak memproses uang sungguhan atau memverifikasi pembayaran.</p>
+
+      <!-- Dropdown kedua: muncul hanya untuk Transfer Bank / E-Wallet -->
+      <div id="sub-wrap" class="sub-wrap" hidden>
+        <label for="sub-metode" id="sub-label" class="label sub-label"></label>
+        <select id="sub-metode" class="select"></select>
+      </div>
+
+      <!-- Kotak biru muda -->
+      <div id="payment-detail" class="payment-detail"></div>
+      <p id="checkout-message" class="checkout-message" role="status" aria-live="polite"></p>
+
+      <button id="btn-pesan" class="btn-primary">Buat Pesanan Demo</button>
+      <a href="/kendaraan.html" class="link-back">Kembali ke katalog</a>
+
+    </div>
+  </div>
+
+  <footer class="rr-footer">© 2026 RentRide Crew · Drive Your Freedom</footer>
+  <script src="/js/main.js"></script>
+  <script src="/js/qrcode.js"></script>
+  <script src="/js/booking.js"></script>
 </body>
 </html>

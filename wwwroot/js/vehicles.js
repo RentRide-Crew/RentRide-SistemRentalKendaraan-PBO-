@@ -1,10 +1,52 @@
-// Data contoh; nantinya diganti respons API C#.
-const vehicles = [
-{id:'avanza',name:'Toyota Avanza',type:'Mobil',price:350000,seats:7},
-{id:'brio',name:'Honda Brio',type:'Mobil',price:300000,seats:5},
-{id:'innova',name:'Toyota Innova',type:'Mobil',price:550000,seats:7},
-{id:'vario',name:'Honda Vario 160',type:'Motor',price:100000,seats:2},
-{id:'nmax',name:'Yamaha NMAX',type:'Motor',price:150000,seats:2},
-{id:'pcx',name:'Honda PCX 160',type:'Motor',price:140000,seats:2}
-].map(v=>({...v,image:v.type==='Mobil'?'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800':'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800'}));
-if($('catalog')){let type='Semua';function render(){const list=vehicles.filter(v=>(type==='Semua'||v.type===type)&&v.name.toLowerCase().includes($('search').value.toLowerCase()));$('catalog').innerHTML=list.map(v=>`<article class="card">${vehicleArt(v)}<p><span class="badge">Tersedia · Demo</span></p><small>${v.type}</small><h3>${v.name}</h3><p>${v.seats} penumpang · GPS demo</p><div class="price">${rupiah(v.price)} <small>/hari</small></div><a class="btn full" href="detail.html?id=${v.id}">Lihat Detail →</a></article>`).join('')||'Kendaraan tidak ditemukan.';refreshIcons();}document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));render();});$('search').oninput=render;render();}
+// Data kendaraan diambil dari API C# (database rentride_db).
+let vehicles = [];
+
+const vehiclesReady = fetch('/api/kendaraan')
+  .then(response => {
+    if (!response.ok) throw new Error('API kendaraan tidak berhasil');
+    return response.json();
+  })
+  .then(data => {
+    vehicles = data;
+
+    const catalog = $('katalog') || $('catalog');
+    if (catalog) {
+      let type = 'Semua';
+      const search = $('search');
+
+      const render = () => {
+        const keyword = (search?.value || '').toLowerCase();
+        const list = vehicles.filter(v =>
+          (type === 'Semua' || v.type === type) &&
+          v.name.toLowerCase().includes(keyword));
+
+        catalog.innerHTML = list.map(v => `
+          <article class="rr-card">
+            ${vehicleArt(v)}
+            <p><span class="rr-badge">Tersedia</span></p>
+            <p class="rr-jenis">${escapeHtml(v.type)}</p>
+            <h3 class="rr-nama">${escapeHtml(v.name)}</h3>
+            <p class="rr-spek">${v.seats} penumpang · ${v.year} · GPS</p>
+            <p class="rr-harga">${rupiah(v.price)} <span>/hari</span></p>
+            <a class="rr-btn-detail" href="detail.html?id=${encodeURIComponent(v.id)}">Lihat Detail →</a>
+          </article>`).join('') || '<p class="rr-kosong">Kendaraan tidak ditemukan.</p>';
+      };
+
+      document.querySelectorAll('[data-type], [data-jenis]').forEach(button => {
+        button.onclick = () => {
+          type = button.dataset.type || button.dataset.jenis;
+          document.querySelectorAll('[data-type], [data-jenis]').forEach(item =>
+            item.classList.toggle('aktif', item === button));
+          render();
+        };
+      });
+      if (search) search.oninput = render;
+      render();
+    }
+  })
+  .catch(() => {
+    window.vehicleLoadError = true;
+    const target = $('katalog') || $('catalog') || $('info');
+    if (target) target.innerHTML = '<p class="rr-kosong">Data kendaraan gagal dimuat. Pastikan server dan database aktif.</p>';
+    if ($('rent')) $('rent').hidden = true;
+  });
