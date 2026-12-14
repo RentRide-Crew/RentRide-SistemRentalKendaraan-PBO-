@@ -1,0 +1,195 @@
+.rr, .rr * { box-sizing: border-box; }
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #111827;
+  background: #f8fafc;
+}
+html { scroll-behavior: smooth; }
+body:not(.tk-body) { min-height: 100vh; display: flex; flex-direction: column; }
+.rr {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  background: #f8fafc;
+  color: #111827;
+}
+.rr svg { flex-shrink: 0; }
+
+.rr-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.halaman { width: 100%; flex: 1 0 auto; padding-top: 28px; padding-bottom: 48px; }
+#tentang { scroll-margin-top: 100px; }
+.judul { margin: 0 0 18px; font-size: clamp(30px, 3vw, 38px); letter-spacing: -.8px; }
+.filter { display:flex; flex-wrap:wrap; gap:10px; }
+.filter button { cursor:pointer; }
+.filter button.aktif { border-color:#2563eb; background:#eff6ff; color:#1d4ed8; }
+.rr-about {
+  margin-top: 64px;
+  padding: 48px;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, .04);
+}
+.rr-about-label { margin:0 0 10px; color:#2563eb; font-size:13px; font-weight:800; letter-spacing:1.6px; }
+.rr-about h2 { max-width:650px; margin:0 0 12px; font-size:clamp(25px, 3vw, 36px); letter-spacing:-.7px; }
+.rr-about p:not(.rr-about-label) { max-width:650px; margin:0 0 22px; color:#64748b; line-height:1.7; }
+.rr-about .rr-btn-detail { display:inline-block; padding:13px 20px; font-size:15px; }
+
+/* ===== Header ===== */
+.rr-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 16px 5%;
+  background: #fff; border-bottom: 1px solid #e5e7eb;
+  position: sticky; top: 0; z-index: 100;
+}
+.rr-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 32px; font-weight: 800; letter-spacing: -1px;
+  color: #111827; text-decoration: none;
+}
+.rr-logo:visited { color: #111827; }
+.rr-logo em { font-style: normal; color: #2563eb; }
+
+.rr-nav { display: flex; gap: 32px; }
+.rr-nav a { font-size: 15px; font-weight: 600; color: #475569; text-decoration: none; }
+.rr-nav a:hover, .rr-nav a.aktif { color: #2563eb; }
+
+.rr-auth { display: flex; align-items: center; gap: 12px; }
+.rr-btn-masuk, .rr-btn-daftar {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 22px; border-radius: 14px;
+  font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.rr-btn-masuk { background: #fff; color: #111827; border: 1px solid #d1d5db; }
+.rr-btn-masuk:visited { color: #111827; }
+.rr-btn-masuk:hover { background: #f3f4f6; }
+.rr-btn-daftar { background: #2563eb; color: #fff; border: 1px solid #2563eb; }
+.rr-btn-daftar:visited { color: #fff; }
+.rr-btn-daftar:hover { background: #1d4ed8; }
+
+/* ===== Grid & kartu kendaraan (dipakai Beranda & Katalog) ===== */
+.rr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 28px;
+}
+.rr-card {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 24px;
+  padding: 30px; box-shadow: 0 4px 20px rgba(15, 23, 42, .04);
+}
+.rr-foto {
+  height: 225px; border-radius: 16px; overflow: hidden; background: #f8fafc;
+  display: flex; align-items: center; justify-content: center;
+}
+.rr-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rr-foto-kosong { color: #2563eb; font-size: 14px; font-weight: 600; }
+
+.rr-badge {
+  display: inline-block; margin-top: 20px; padding: 7px 14px;
+  background: #e8f8ee; color: #15803d; font-size: 14px; font-weight: 700; border-radius: 999px;
+}
+.rr-jenis { margin: 16px 0 4px; color: #64748b; font-size: 16px; }
+.rr-nama  { margin: 0 0 12px; font-size: 24px; font-weight: 700; }
+.rr-spek  { margin: 0 0 16px; color: #374151; font-size: 18px; }
+.rr-harga { margin: 0 0 20px; font-size: 36px; font-weight: 800; color: #2563eb; }
+.rr-harga span { font-size: 20px; font-weight: 700; color: #374151; }
+
+.rr-btn-detail {
+  display: block; padding: 18px; background: #2563eb; color: #fff;
+  text-align: center; font-size: 18px; font-weight: 700;
+  text-decoration: none; border-radius: 14px;
+}
+.rr-btn-detail:visited { color: #fff; }
+.rr-btn-detail:hover { background: #1d4ed8; }
+
+/* ===== Footer ===== */
+.rr-footer {
+  padding: 48px 24px; background: #0b1220;
+  color: #94a3b8; text-align: center; font-size: 16px;
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 900px) {
+  .rr-nav { display: none; }
+  .rr-logo { font-size: 26px; }
+  .rr-btn-masuk, .rr-btn-daftar { padding: 12px 16px; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  body > header.rr-header { gap: 12px; padding-left: 3%; padding-right: 3%; }
+  body > header.rr-header .rr-logo { gap: 6px; font-size: 26px; white-space: nowrap; }
+  body > header.rr-header nav { gap: 14px; white-space: nowrap; }
+  body > header.rr-header nav a { font-size: 13px; }
+  body > header.rr-header .rr-auth { gap: 8px; }
+  body > header.rr-header .rr-btn-masuk,
+  body > header.rr-header .rr-btn-daftar { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+}
+
+/* Tampilan umum untuk halaman detail, riwayat, dan autentikasi */
+body > header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:16px 5%;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo { display:flex; align-items:center; gap:8px; font-size:28px; font-weight:800; color:#111827; text-decoration:none }
+.logo span { color:#2563eb }
+body > header nav { display:flex; gap:24px }
+body > header nav a { color:#475569; text-decoration:none; font-weight:600 }
+.nav-actions { display:flex; gap:10px }
+.nav-actions .btn, .btn.outline {
+  display:inline-flex; align-items:center; gap:6px; padding:12px 18px;
+  border-radius:12px; background:#2563eb; color:#fff; border:1px solid #2563eb;
+  text-decoration:none; font-weight:700
+}
+.nav-actions .btn.outline { background:#fff; color:#111827; border-color:#d1d5db }
+.wrap { max-width:1200px; margin:0 auto; padding:32px 24px }
+main.wrap { width:100%; flex:1 0 auto; }
+.card { background:#fff; border:1px solid #e5e7eb; border-radius:20px; padding:24px }
+.tag { color:#2563eb; font-weight:800; font-size:12px; letter-spacing:1.5px }
+.badge { display:inline-block; background:#e8f8ee; color:#15803d; padding:7px 12px; border-radius:999px; font-weight:700 }
+.specs { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0 }
+.specs div { background:#f8fafc; border-radius:12px; padding:14px; color:#334155 }
+.specs small { display:block; color:#64748b; margin-bottom:4px }
+.vehicle-art { height:260px; display:flex; align-items:center; justify-content:center; background:#f8fafc; border-radius:16px; overflow:hidden }
+.vehicle-art img { max-width:100%; max-height:100%; object-fit:contain }
+.vehicle-art-fallback::after { content:'Foto tidak tersedia'; color:#2563eb; font-weight:700 }
+.price { color:#2563eb; font-size:28px; font-weight:800 }
+.full { width:100%; padding:14px; margin-top:16px; border:none; border-radius:12px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer }
+.full:disabled { opacity:.65; cursor:not-allowed }
+input, button, select { font:inherit }
+footer { padding:32px 24px; background:#0b1220; color:#94a3b8; text-align:center; margin-top:auto }
+body:not(.tk-body) > footer { flex-shrink:0; }
+@media(max-width:800px){
+  body > header nav { display:none }
+  .nav-actions .btn.outline { display:none }
+  .wrap { padding:24px 16px }
+  .specs { grid-template-columns:1fr }
+  .rr-about { margin-top:40px; padding:28px 22px; }
+}
+@media(max-width:900px){
+  .rr-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 14px; padding:12px 18px; }
+  .rr-header .rr-logo { font-size:25px; }
+  .rr-header .rr-nav {
+    grid-column:1 / -1;
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    padding:3px 0 7px;
+    scrollbar-width:thin;
+  }
+  .rr-header .rr-nav a { flex-shrink:0; white-space:nowrap; font-size:14px; }
+  .rr-header .rr-auth { justify-self:end; }
+  .rr-header .rr-btn-masuk, .rr-header .rr-btn-daftar { padding:10px 12px; }
+}
+@media(max-width:420px){
+  .rr-header { padding-left:12px; padding-right:12px; }
+  .rr-header .rr-logo { font-size:21px; }
+  .rr-header .rr-logo svg { width:22px; height:22px; }
+  .rr-header .rr-auth { gap:6px; }
+  .rr-header .rr-btn-masuk, .rr-header .rr-btn-daftar { padding:9px 10px; font-size:13px; }
+}

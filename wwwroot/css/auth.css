@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #111827;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  min-height: calc(100vh - 150px);
+}
+
+.visual {
+  min-height: 640px;
+  background: linear-gradient(135deg, rgba(11, 21, 40, .78), rgba(11, 21, 40, .94)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80") center / cover;
+  color: #fff;
+  padding: 55px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.visual .logo { color: #fff; }
+.visual .logo span { color: #60a5fa; }
+.visual-copy { margin: auto 0; }
+.visual h2 { font-size: clamp(35px, 4.5vw, 64px); line-height: 1.15; letter-spacing: -2px; }
+.visual p, .visual small { color: #cbd5e1; }
+
+.form-area {
+  max-width: 720px;
+  width: 100%;
+  justify-self: center;
+  padding: 48px clamp(28px, 8vw, 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.form-area h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; }
+.form-area .tag { color: #2563eb; }
+.form-area > a { color: #64748b; text-decoration: none; }
+.auth-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: #eff6ff;
+  border-radius: 16px;
+  margin: 26px 0 18px;
+  color: #2563eb;
+}
+.form-area form { display: grid; gap: 10px; }
+.form-area label { margin-top: 8px; font-weight: 600; }
+.form-area input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+.form-area #toggle {
+  justify-self: start;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+}
+.form-area .full { margin-top: 8px; }
+.form-area .note { color: #64748b; font-size: 13px; line-height: 1.6; }
+.form-area .blue { color: #2563eb; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; }
+  .visual { min-height: 320px; gap: 24px; padding: 32px 7%; }
+  .form-area { padding: 36px 7%; }
+}

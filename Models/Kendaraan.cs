@@ -1,4 +1,3 @@
-
 namespace RentRide.Models;
 
 public abstract class Kendaraan
@@ -10,6 +9,7 @@ public abstract class Kendaraan
     public string Merk { get; set; }
     public string Model { get; set; }
     public string PlatNomor { get; set; }
+    public int Tahun { get; set; }
 
     public decimal HargaSewa
     {
