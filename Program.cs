@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RentRide.Models;
 using RentRide.Services;
@@ -95,6 +95,7 @@ class Program
         app.MapGet("/api/rental/{idUser:int}", (int idUser) => Aman(() =>
             Results.Ok(new RentalDatabase().Riwayat(idUser))));
 
+        RentRide.Services.AdminEndpoints.Map(app);
         app.Run("http://localhost:5000");
     }
 

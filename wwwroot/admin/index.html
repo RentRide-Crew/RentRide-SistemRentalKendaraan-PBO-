@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RentRide — Admin Console</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/admin.js" defer></script>
+</head>
+<body>
+  <section id="login" class="auth">
+    <div class="auth-visual">
+      <a class="brand light" href="../index.html"><span class="brand-icon">R</span>Rent<span>Ride.</span></a>
+      <div><div class="kicker">OPERASI RENTAL</div><h1>Kelola armada.<br>Jaga perjalanan.</h1><p>Satu tempat untuk memantau kendaraan, transaksi, dan pengembalian RentRide.</p></div>
+      <a href="../login.html" class="back-light">← Kembali ke login pelanggan</a>
+    </div>
+    <div class="auth-form">
+      <div class="auth-inner">
+        <div class="kicker">ADMIN CONSOLE</div>
+        <h2>Masuk sebagai admin</h2>
+        <p>Gunakan akun admin RentRide yang terdaftar.</p>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="admin@rentride.test" autocomplete="username" required>
+          <label for="password">Kata sandi</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button class="primary wide" type="submit">Masuk dashboard →</button>
+          <p id="loginMessage" role="status" class="feedback"></p>
+        </form>
+        <a href="../index.html" class="link">Kembali ke website RentRide</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand light" href="#dashboard"><span class="brand-icon">R</span>Rent<span>Ride.</span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Menu administrator" id="nav">
+        <button data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button data-view="kendaraan"><span>▰</span> Armada kendaraan</button>
+        <button data-view="rental"><span>▤</span> Pemesanan</button>
+        <button data-view="pembayaran"><span>▣</span> Pembayaran</button>
+        <button data-view="pengembalian"><span>↩</span> Pengembalian</button>
+        <button data-view="denda"><span>◷</span> Denda</button>
+        <button data-view="pelanggan"><span>♙</span> Pelanggan</button>
+        <div class="nav-label">MONITORING</div>
+        <button data-view="tracking"><span>⌖</span> GPS Tracking</button>
+        <button data-view="laporan"><span>▥</span> Laporan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../index.html">↗ Website pelanggan</a>
+        <button id="logout" class="logout">Keluar dari admin</button>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="top-left"><button id="menu" class="secondary mobile" aria-label="Buka menu">☰</button><span class="muted">RentRide Admin</span><span class="divider">/</span><strong id="crumb">Dashboard</strong></div>
+        <div class="top-right"><span class="online"><i></i><span>Database</span></span><div class="avatar">A</div><div class="user-label"><strong>Administrator</strong><small>Admin workspace</small></div></div>
+      </header>
+      <div class="content">
+        <div class="heading">
+          <div><h1 id="title">Dashboard</h1><p id="subtitle"></p></div>
+          <button id="refresh" class="secondary">↻ Perbarui data</button>
+        </div>
+        <p id="notice" role="status" class="notice" hidden></p>
+        <section id="view" aria-live="polite"></section>
+      </div>
+      <footer>RentRide Admin · Tugas Besar PBO · Data operasional lokal</footer>
+    </main>
+  </div>
+  <dialog id="modal">
+    <form id="modalForm">
+      <header><h2 id="modalTitle"></h2><button type="button" id="close" class="secondary" aria-label="Tutup">×</button></header>
+      <div id="modalBody" class="modal-body"></div>
+      <p id="modalError" class="feedback" role="status"></p>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancel">Batal</button><button class="primary" id="submit" type="submit">Simpan</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
