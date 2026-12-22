@@ -1,0 +1,8 @@
+{
+  "name": "RentRide GPS Sender",
+  "short_name": "RentRide GPS",
+  "start_url": "/kirim.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb"
+}
