@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengirim Lokasi | RentRide</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    h2 { margin: 0 0 16px; font-size: 22px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    button.stop { background: #dc2626; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .hint { font-size: 12px; color: #64748b; margin: -6px 0 12px; }
+    #status {
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      word-break: break-word;
+    }
+    #status.err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    #status.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  </style>
+</head>
+<body>
+  <h2>Pengirim Lokasi RentRide</h2>
+
+  <div class="card">
+    <label for="kunci">Kunci Admin (untuk memuat daftar armada)</label>
+    <input id="kunci" type="text" placeholder="admin-rahasia" autocomplete="off" autocapitalize="none">
+    <button id="muatBtn" type="button">Muat Daftar Armada</button>
+  </div>
+
+  <div class="card">
+    <label for="kendaraan">Pilih Kendaraan</label>
+    <select id="kendaraan" disabled>
+      <option value="">-- Muat daftar armada dulu --</option>
+    </select>
+
+    <label for="token">Token Kendaraan (otomatis dari plat)</label>
+    <input id="token" type="text" placeholder="contoh: d1234ab" autocomplete="off" autocapitalize="none">
+    <p class="hint">Untuk unit baru hasil sinkronisasi, token otomatis sama dengan plat huruf kecil tanpa spasi.</p>
+
+    <button id="mulaiBtn" type="button" disabled>Mulai Kirim GPS</button>
+    <button id="stopBtn" type="button" class="stop" style="display:none;">Berhenti Kirim</button>
+  </div>
+
+  <div id="status">Siap. Masukkan kunci admin lalu klik Muat Daftar Armada.</div>
+
+  <script>
+    const el = id => document.getElementById(id);
+    let watchId = null;
+    let armada = [];
+    let terakhirKirim = 0;
+
+    function setStatus(teks, tipe = '') {
+      const s = el('status');
+      s.textContent = teks;
+      s.className = tipe;
+    }
+
+    const savedKunci = localStorage.getItem('rentride_kunci');
+    if (savedKunci) el('kunci').value = savedKunci;
+
+    function isiTokenOtomatis() {
+      const id = Number(el('kendaraan').value);
+      const unit = armada.find(x => x.id === id);
+      if (unit && unit.plat) {
+        el('token').value = unit.plat.replace(/\s+/g, '').toLowerCase();
+      }
+    }
+
+    async function muatArmada() {
+      const kunci = el('kunci').value.trim();
+      if (!kunci) {
+        setStatus('Isi kunci admin terlebih dahulu.', 'err');
+        return;
+      }
+
+      el('muatBtn').disabled = true;
+      setStatus('Memuat daftar armada terbaru...');
+
+      try {
+        const res = await fetch('/api/tracking', {
+          headers: { 'X-Kunci': kunci }
+        });
+        if (!res.ok) {
+          setStatus(res.status === 401 ? 'Gagal 401: Kunci admin salah.' : `Gagal memuat armada: ${res.status}`, 'err');
+          return;
+        }
+
+        localStorage.setItem('rentride_kunci', kunci);
+        armada = await res.json();
+
+        const sel = el('kendaraan');
+        sel.innerHTML = '';
+        armada.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.id;
+          opt.textContent = `${v.nama} — ${v.plat} (ID ${v.id})`;
+          sel.append(opt);
+        });
+
+        sel.disabled = armada.length === 0;
+        el('mulaiBtn').disabled = armada.length === 0;
+        isiTokenOtomatis();
+        setStatus(`Berhasil memuat ${armada.length} kendaraan. Pilih unit lalu tekan Mulai Kirim GPS.`, 'ok');
+      } catch (e) {
+        setStatus(`Tidak terhubung ke server: ${e.message}`, 'err');
+      } finally {
+        el('muatBtn').disabled = false;
+      }
+    }
+
+    function berhenti() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      el('kendaraan').disabled = armada.length === 0;
+      el('token').disabled = false;
+      el('mulaiBtn').disabled = armada.length === 0;
+      el('mulaiBtn').style.display = 'block';
+      el('stopBtn').style.display = 'none';
+    }
+
+    el('muatBtn').addEventListener('click', muatArmada);
+    el('kendaraan').addEventListener('change', isiTokenOtomatis);
+    el('stopBtn').addEventListener('click', () => {
+      berhenti();
+      setStatus('Pengiriman GPS dihentikan.');
+    });
+
+    el('mulaiBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        setStatus('Browser ini tidak mendukung GPS.', 'err');
+        return;
+      }
+
+      const id = Number(el('kendaraan').value);
+      const token = el('token').value.trim();
+      if (!id || !token) {
+        setStatus('Pilih kendaraan dan pastikan token terisi.', 'err');
+        return;
+      }
+
+      el('kendaraan').disabled = true;
+      el('token').disabled = true;
+      el('mulaiBtn').style.display = 'none';
+      el('stopBtn').style.display = 'block';
+      terakhirKirim = 0;
+      setStatus('Menunggu sinyal GPS dari HP...');
+
+      watchId = navigator.geolocation.watchPosition(
+        async pos => {
+          if (Date.now() - terakhirKirim < 2000) return;
+          terakhirKirim = Date.now();
+
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const kecepatan = pos.coords.speed ? Math.max(0, pos.coords.speed * 3.6) : 0;
+
+          try {
+            const res = await fetch('/api/lokasi', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, token, lat, lng, kecepatan })
+            });
+
+            if (!res.ok) {
+              berhenti();
+              setStatus(
+                res.status === 401
+                  ? `Gagal 401: ID (${id}) atau token ("${token}") tidak cocok di database. Jangan pilih unit lama (... RR).`
+                  : `Gagal kirim: HTTP ${res.status}`,
+                'err'
+              );
+              return;
+            }
+
+            const jam = new Date().toLocaleTimeString('id-ID');
+            setStatus(`Terkirim (${jam}) | ID ${id} | ${lat.toFixed(5)}, ${lng.toFixed(5)} | ${Math.round(kecepatan)} km/j`, 'ok');
+          } catch (e) {
+            setStatus(`Gagal koneksi saat kirim: ${e.message}`, 'err');
+          }
+        },
+        err => {
+          const pesan = {
+            1: 'Izin lokasi ditolak. Aktifkan izin Lokasi di Chrome.',
+            2: 'Sinyal GPS tidak tersedia. Pastikan GPS HP menyala.',
+            3: 'Timeout mencari GPS. Coba geser dekat jendela/luar ruangan.'
+          }[err.code] || err.message;
+          setStatus(`Error GPS: ${pesan}`, 'err');
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+      );
+    });
+  </script>
+</body>
+</html>

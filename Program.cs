@@ -95,6 +95,27 @@ class Program
         app.MapGet("/api/rental/{idUser:int}", (int idUser) => Aman(() =>
             Results.Ok(new RentalDatabase().Riwayat(idUser))));
 
+        // API: dashboard admin
+        RentRide.Services.AdminEndpoints.Map(app);
+
+        // ===== LIVE TRACKING =====
+
+        // API: HP di kendaraan mengirim lokasi (dicek dengan token kendaraan)
+        app.MapPost("/api/lokasi", (KirimLokasi r) => Aman(() =>
+        {
+            if (new TrackingDatabase().Simpan(r))
+                return Results.Ok(new { pesan = "Tersimpan" });
+            return Results.Json(new { pesan = "Token salah" }, statusCode: 401);
+        }));
+
+        // API: admin membaca posisi semua kendaraan
+        app.MapGet("/api/tracking", (HttpRequest req) => Aman(() =>
+        {
+            if (req.Headers["X-Kunci"] != "admin-rahasia")
+                return Results.Json(new { pesan = "Kunci salah" }, statusCode: 401);
+            return Results.Ok(new TrackingDatabase().AmbilSemua());
+        }));
+
         app.Run("http://localhost:5000");
     }
 
